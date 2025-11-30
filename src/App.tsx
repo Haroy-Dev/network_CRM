@@ -14,8 +14,8 @@ import './App.css';
 
 function App() {
   return (
-    <AuthProvider>
-      <UserProvider>
+    <UserProvider>
+      <AuthProvider>
         <CustomerProvider>
           <Router>
             <Routes>
@@ -60,8 +60,8 @@ function App() {
             </Routes>
           </Router>
         </CustomerProvider>
-      </UserProvider>
-    </AuthProvider>
+      </AuthProvider>
+    </UserProvider>
   );
 }
 

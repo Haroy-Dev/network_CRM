@@ -167,18 +167,16 @@ export function CustomerList() {
                   
                   <div className="col-span-2">
                     {customer.products && customer.products.length > 0 ? (
-                      <div className="space-y-1">
-                        {customer.products.map((product, index) => (
-                          <div key={product.id} className="text-gray-600">
-                            <div className="text-sm">{product.productType}</div>
-                            {product.productOption && (
-                              <div className="text-xs text-gray-500">({product.productOption})</div>
-                            )}
-                            {index < customer.products.length - 1 && (
-                              <div className="text-xs text-gray-400">, </div>
-                            )}
+                      <div className="text-gray-600">
+                        <div className="text-sm">{customer.products[0].productType}</div>
+                        {customer.products[0].productOption && (
+                          <div className="text-xs text-gray-500">({customer.products[0].productOption})</div>
+                        )}
+                        {customer.products.length > 1 && (
+                          <div className="text-xs text-gray-500 mt-1">
+                            외 {customer.products.length - 1}개
                           </div>
-                        ))}
+                        )}
                       </div>
                     ) : (
                       <div className="text-gray-400 text-sm">상품 없음</div>
@@ -187,12 +185,13 @@ export function CustomerList() {
                   
                   <div className="col-span-1">
                     {customer.products && customer.products.length > 0 ? (
-                      <div className="space-y-1">
-                        {customer.products.map((product, index) => (
-                          <div key={product.id} className="text-gray-600 text-sm">
-                            {product.contractPeriod}
+                      <div className="text-gray-600 text-sm">
+                        {customer.products[0].contractPeriod}
+                        {customer.products.length > 1 && (
+                          <div className="text-xs text-gray-400 mt-1">
+                            외 {customer.products.length - 1}개
                           </div>
-                        ))}
+                        )}
                       </div>
                     ) : (
                       <div className="text-gray-400 text-sm">-</div>

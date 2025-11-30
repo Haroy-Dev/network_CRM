@@ -109,14 +109,6 @@ export function LoginPage() {
               {isSubmitting ? '로그인 중...' : '로그인'}
             </button>
           </form>
-
-          <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-            <p className="text-xs text-gray-600 font-medium mb-2">테스트 계정:</p>
-            <div className="space-y-1 text-xs text-gray-500">
-              <p>사용자명: <span className="font-mono">admin</span> / 비밀번호: <span className="font-mono">admin123</span></p>
-              <p>사용자명: <span className="font-mono">user</span> / 비밀번호: <span className="font-mono">user123</span></p>
-            </div>
-          </div>
         </div>
       </div>
     </div>

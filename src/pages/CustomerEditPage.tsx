@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { CustomerFormData, Product } from '../types/Customer';
 import { useCustomers } from '../context/CustomerContext';
 import { formatPhoneNumber, formatResidentNumber, formatBusinessNumber } from '../utils/formatUtils';
-import { ArrowLeft, User, Mail, Phone, CreditCard, Package, FileText, Info, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, User, Mail, Phone, CreditCard, Package, FileText, Info, Plus, Trash2, Copy } from 'lucide-react';
 
 export function CustomerEditPage() {
   const navigate = useNavigate();
@@ -130,6 +130,23 @@ export function CustomerEditPage() {
         p.id === productId ? { ...p, [field]: value } : p
       )
     }));
+  };
+
+  const copyProduct = (productId: string) => {
+    const productToCopy = formData.products.find(p => p.id === productId);
+    if (productToCopy) {
+      const copiedProduct: Product = {
+        id: Date.now().toString(),
+        productType: productToCopy.productType,
+        productOption: productToCopy.productOption,
+        contractPeriod: productToCopy.contractPeriod,
+        reference: productToCopy.reference,
+      };
+      setFormData(prev => ({
+        ...prev,
+        products: [...prev.products, copiedProduct]
+      }));
+    }
   };
 
   return (
@@ -320,14 +337,24 @@ export function CustomerEditPage() {
                       <div key={product.id} className="bg-gray-50 border border-gray-200 rounded-lg p-4">
                         <div className="flex items-center justify-between mb-4">
                           <h4 className="font-medium text-gray-900">상품 {index + 1}</h4>
-                          <button
-                            type="button"
-                            onClick={() => removeProduct(product.id)}
-                            className="p-1 text-red-500 hover:text-red-700 transition-colors"
-                            title="상품 삭제"
-                          >
-                            <Trash2 size={16} />
-                          </button>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => copyProduct(product.id)}
+                              className="p-1 text-blue-500 hover:text-blue-700 transition-colors"
+                              title="상품 복사"
+                            >
+                              <Copy size={16} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => removeProduct(product.id)}
+                              className="p-1 text-red-500 hover:text-red-700 transition-colors"
+                              title="상품 삭제"
+                            >
+                              <Trash2 size={16} />
+                            </button>
+                          </div>
                         </div>
                         
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
